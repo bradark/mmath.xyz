@@ -1,0 +1,71 @@
+.predictCard {
+    border: none;
+    border-radius: 1rem;
+    background-color: rgb(  61, 61, 61  );
+    opacity: 0.85;
+}
+
+.predictBtn {
+    border: none;
+    background-color: white;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    width: 365px;
+    color: white;
+}
+
+.predictBtn:hover {
+    background-color: rgb( 195, 115, 2 );
+}
+
+.mr-1 {
+    margin: 1rem;
+}
+
+.m-25{
+    margin-top: 25px;
+}
+
+.mw-5 {
+    max-width: 25rem;
+}
+
+.m-auto {
+    margin:auto;
+}
+
+.color-red {
+    background-color: rgb(219, 76, 66);
+}
+
+.solid-txt{
+    font-size: 2rem;
+}
+
+.bg-blue {
+    background-color: rgb(71, 62, 218);
+}
+
+.bg-red {
+    background-color: rgb(220, 38, 38);
+}
+
+.bg-green {
+    color: rgb(38, 220, 129);
+}
+
+.opac-75 {
+    opacity: 0.75;
+}
+
+.white-txt {
+    color: white;
+}
+
+.bg-orange {
+    background-color: rgb( 222, 130, 0 );
+}
+
+.r-b-grad {
+    background-image: linear-gradient(to right top, #473eda,  #dc2626);
+}
