@@ -18,7 +18,7 @@ function StatsCard(props){
     }
 
     async function handleGetStats(event){
-        fetch(`http://localhost:3002/fighters/get-fighter/${fighter}`, {
+        fetch(`http://bradark.xyz:3007/fighters/get-fighter/${fighter}`, {
             method: "GET",
           })
             .then((response) => {

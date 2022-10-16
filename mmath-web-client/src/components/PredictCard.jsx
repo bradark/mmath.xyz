@@ -21,7 +21,7 @@ function PredictCard(props){
     }
 
     async function handlePredict(event){
-        fetch(`http://localhost:3002/predict/predict-fight/${fighterOne}/${fighterTwo}`, {
+        fetch(`http://bradark.xyz:3007/predict/predict-fight/${fighterOne}/${fighterTwo}`, {
             method: "GET",
           })
             .then((response) => {
