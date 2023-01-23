@@ -9,7 +9,7 @@ function Navbars(props){
         <Navbar className="navBar navBarColor navbar-light b-btm" expand="lg">
         <Container>
           <Navbar.Brand className="navTitleText white-txt" href="#">
-            <img src="https://www.freepnglogos.com/uploads/boxing-gloves-png/boxing-gloves-vikmic-deviantart-31.png" width="100"/>
+            <img src="https://assets.stickpng.com/images/580b585b2edbce24c47b2ae8.png" width="25"/>
             MMA Math.ai
           </Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />

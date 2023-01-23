@@ -5,19 +5,35 @@ import Col from 'react-bootstrap/Col';
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 
+var fighterData = require('../data/fighters.json'); 
+
 function PredictCard(props){
     const [fighterOne, setFighterOne] = useState("");
     const [fighterTwo, setFighterTwo] = useState("");
     const [prediction, setPrediction] = useState("");
     const [vs, toggleVs] = useState("");
 
+    async function searchFighterData(str){
+        console.log(str)
+        let result = "";
+        for(let i = 0; i < fighterData.length; i++){
+            if(fighterData[i].fighter.toLowerCase().includes(str)){
+                result = (fighterData[i].fighter)
+                console.log(fighterData[i]);
+            }
+        }
+        return result;
+    }
+
     async function handleFOneChange(event){
-        setFighterOne(event.target.value);
+        let searchResult = await searchFighterData(event.target.value);
+        setFighterOne(searchResult);
         toggleVs("Vs.");
     }
 
     async function handleFTwoChange(event){
-        setFighterTwo(event.target.value);
+        let searchResult = await searchFighterData(event.target.value);
+        setFighterTwo(searchResult);
     }
 
     async function handlePredict(event){

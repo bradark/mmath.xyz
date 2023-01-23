@@ -5,6 +5,8 @@ import Col from 'react-bootstrap/Col';
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 
+var fighterData = require('../data/fighters.json'); 
+
 function StatsCard(props){
     const [fighter, setFighter] = useState("");
     const [fighterHeight, setHeight] = useState("");
@@ -13,8 +15,21 @@ function StatsCard(props){
     const [fighterStance, setStance] = useState("");
     const [fighterDOB, setDOB] = useState("");
 
+    async function searchFighterData(str){
+        console.log(str)
+        let result = "";
+        for(let i = 0; i < fighterData.length; i++){
+            if(fighterData[i].fighter.toLowerCase().includes(str)){
+                result = (fighterData[i].fighter)
+                console.log(fighterData[i]);
+            }
+        }
+        return result;
+    }
+
     async function handleFighterChange(event){
-        setFighter(`${event.target.value}`);
+        let searchResult = await searchFighterData(event.target.value);
+        setFighter(searchResult);
     }
 
     async function handleGetStats(event){

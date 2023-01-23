@@ -5,6 +5,10 @@
     opacity: 0.85;
 }
 
+.statCard {
+    margin-bottom: 25px;
+}
+
 .predictBtn {
     border: none;
     background-color: white;
