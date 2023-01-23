@@ -17,7 +17,7 @@ function PredictCard(props){
         console.log(str)
         let result = "";
         for(let i = 0; i < fighterData.length; i++){
-            if(fighterData[i].fighter.toLowerCase().includes(str)){
+            if(fighterData[i].fighter.toLowerCase().includes(str.toLowerCase())){
                 result = (fighterData[i].fighter)
                 console.log(fighterData[i]);
             }
