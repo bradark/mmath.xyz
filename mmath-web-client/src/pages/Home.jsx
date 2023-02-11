@@ -6,11 +6,12 @@ import Col from 'react-bootstrap/Col';
 import Form from 'react-bootstrap/Form';
 import StatsCard from "../components/StatsCard";
 import PredictCard from "../components/PredictCard";
+import FightCard from "../components/FightCard";
 
 function Home(){
     return(
         <div>
-            <Navbar />
+            <Navbar activeNav={"Home"}/>
             <Container>
                 <Row>
                     <Col>
@@ -20,6 +21,7 @@ function Home(){
                         <StatsCard />
                     </Col>
                 </Row>
+                <FightCard />
             </Container>
         </div>
     );

@@ -1,0 +1,8 @@
+.fightListItem {
+    background-color: rgb(23, 21, 21);
+    border-radius: 0.25rem;
+}
+
+.main-fight-div {
+    height:250px;
+}

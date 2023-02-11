@@ -5,7 +5,7 @@ import StatsCard from "../components/StatsCard";
 function Stats(){
     return(
         <div>
-            <Navbar />
+            <Navbar activeNav={"Stats"}/>
             <StatsCard />
         </div>
     );

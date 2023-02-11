@@ -5,7 +5,7 @@ import PredictCard from "./../components/PredictCard";
 function Predict(){
     return(
         <div>
-            <Navbar />
+            <Navbar activeNav={"Predict"}/>
             <PredictCard />
         </div>
     );

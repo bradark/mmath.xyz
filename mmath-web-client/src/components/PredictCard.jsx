@@ -7,6 +7,8 @@ import InputGroup from 'react-bootstrap/InputGroup';
 
 var fighterData = require('../data/fighters.json'); 
 
+const API = "localhost";
+
 function PredictCard(props){
     const [fighterOne, setFighterOne] = useState("");
     const [fighterTwo, setFighterTwo] = useState("");
@@ -37,7 +39,7 @@ function PredictCard(props){
     }
 
     async function handlePredict(event){
-        fetch(`http://bradark.xyz:3007/predict/predict-fight/${fighterOne}/${fighterTwo}`, {
+        fetch(`http://${API}:3007/predict/predict-fight/${fighterOne}/${fighterTwo}`, {
             method: "GET",
           })
             .then((response) => {

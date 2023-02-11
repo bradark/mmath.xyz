@@ -5,11 +5,56 @@ import Container from 'react-bootstrap/Container';
 
 
 function Navbars(props){
+  if(props.activeNav == "Home"){
     return(
+      <div className="navDiv">
         <Navbar className="navBar navBarColor navbar-light b-btm" expand="lg">
         <Container>
           <Navbar.Brand className="navTitleText white-txt" href="#">
-            <img src="https://assets.stickpng.com/images/580b585b2edbce24c47b2ae8.png" width="25"/>
+            MMA Math.ai
+          </Navbar.Brand>
+          <Navbar.Toggle aria-controls="basic-navbar-nav" />
+          <Navbar.Collapse className="nav-dropdown" id="basic-navbar-nav">
+            <Nav className="me-auto">
+              <Nav.Link className="navItemText white-txt navItemActiveText" href="/home">Home</Nav.Link>
+              <Nav.Link className="navItemText white-txt" href="/predict">Predict</Nav.Link>
+              <Nav.Link className="navItemText white-txt" href="/stats">Stats</Nav.Link>
+            </Nav>
+          </Navbar.Collapse>
+        </Container>
+      </Navbar> 
+      </div>     
+    );
+  }
+
+  if(props.activeNav == "Predict"){
+    return(
+      <div className="navDiv">
+        <Navbar className="navBar navBarColor navbar-light b-btm" expand="lg">
+        <Container>
+          <Navbar.Brand className="navTitleText white-txt" href="#">
+            MMA Math.ai
+          </Navbar.Brand>
+          <Navbar.Toggle aria-controls="basic-navbar-nav" />
+          <Navbar.Collapse className="nav-dropdown" id="basic-navbar-nav">
+            <Nav className="me-auto">
+              <Nav.Link className="navItemText white-txt" href="/home">Home</Nav.Link>
+              <Nav.Link className="navItemText white-txt navItemActiveText" href="/predict">Predict</Nav.Link>
+              <Nav.Link className="navItemText white-txt" href="/stats">Stats</Nav.Link>
+            </Nav>
+          </Navbar.Collapse>
+        </Container>
+      </Navbar> 
+      </div>     
+    );
+  }
+
+  if(props.activeNav == "Stats"){
+    return(
+      <div className="navDiv">
+        <Navbar className="navBar navBarColor navbar-light b-btm" expand="lg">
+        <Container>
+          <Navbar.Brand className="navTitleText white-txt" href="#">
             MMA Math.ai
           </Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
@@ -17,12 +62,15 @@ function Navbars(props){
             <Nav className="me-auto">
               <Nav.Link className="navItemText white-txt" href="/home">Home</Nav.Link>
               <Nav.Link className="navItemText white-txt" href="/predict">Predict</Nav.Link>
-              <Nav.Link className="navItemText white-txt" href="/stats">Stats</Nav.Link>
+              <Nav.Link className="navItemText white-txt navItemActiveText" href="/stats">Stats</Nav.Link>
             </Nav>
           </Navbar.Collapse>
         </Container>
-      </Navbar>      
+      </Navbar> 
+      </div>     
     );
+  }
+
 }
 
 export default Navbars;

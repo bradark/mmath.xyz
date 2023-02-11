@@ -1,7 +1,21 @@
 .navBarColor {
-    background-color:  rgb( 28, 28, 28) ;
+    background-color:  rgb(  46, 42, 42 ) ;
+}
+
+.navTitleText  {
+    font-weight: 700;
+    font-style: italic;
+    color: white;
+}
+
+.navDiv {
+    border-bottom: 0.1rem solid orange;
 }
 
 .b-btm {
     border-bottom: solid 0.1rem;
+}
+
+.navItemActiveText {
+    border-top: 0.05rem solid orange;
 }
