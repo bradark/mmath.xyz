@@ -7,13 +7,15 @@ import InputGroup from 'react-bootstrap/InputGroup';
 
 var fightData = require('../data/upcoming_fight.json'); 
 
+const API = "localhost";
+
 function FightCard(props){
 
     const [fights, setFights] = useState(fightData);
 
     useEffect(() => {
         const getUpcomingFights = () => {
-          fetch("http://localhost:3007/upcomingfight/getfight", {
+          fetch(`http://${API}:3007/upcomingfight/getfight`, {
             method: "GET",
           })
             .then((response) => {

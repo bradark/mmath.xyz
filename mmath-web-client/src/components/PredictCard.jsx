@@ -4,6 +4,7 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
+import VersusLine from "./VersusLine";
 
 var fighterData = require('../data/fighters.json'); 
 
@@ -23,6 +24,9 @@ function PredictCard(props){
                 result = (fighterData[i].fighter)
                 console.log(fighterData[i]);
             }
+        }
+        if(result == ""){
+            result = "CANNOT FIND"
         }
         return result;
     }
@@ -61,6 +65,7 @@ function PredictCard(props){
                 <Row>
                     <Col>
                         <h4 className="m-25 solid-txt white-txt">Predict</h4>
+                        <p className="white-txt">Entered names will auto-fill. </p>
                         <InputGroup className="mb-2 mw-5 m-auto">
                             <InputGroup.Text className="bg-blue">Fighter One</InputGroup.Text>
                             <Form.Control className="bg-blue opac-75" onChange={handleFOneChange} aria-label="fighter-one" />
@@ -70,7 +75,7 @@ function PredictCard(props){
                             <Form.Control className="bg-red opac-75" onChange={handleFTwoChange} aria-label="fighter-two" />
                         </InputGroup>
                         <button onClick={handlePredict} className="predictBtn m-auto bg-orange">Predict</button>
-                        <h5 className="mr-1 white-txt">{fighterOne} {vs} {fighterTwo}</h5>
+                        <VersusLine fighterOne={fighterOne} fighterTwo={fighterTwo} vs={vs}/>
                         <h4 className="mr-1 bg-green">{prediction}</h4>
                     </Col>
                 </Row>

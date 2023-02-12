@@ -1,9 +1,9 @@
 .predictCard {
-    border: 0.1rem solid orange;
-    border-radius: 1rem;
+    border: 0.1rem solid rgb(44, 241, 245);
+    border-radius: 0.25rem;
     background-color: rgb(  46, 42, 42 );
     opacity: 0.85;
-    min-height: 400px;
+    min-height: 450px;
 }
 
 .bottom-m-25 {
@@ -25,7 +25,7 @@
 }
 
 .predictBtn:hover {
-    background-color: rgb( 195, 115, 2 );
+    background-color: rgb( 32, 156, 158 );
 }
 
 .mr-1 {
@@ -72,8 +72,13 @@
     color: white;
 }
 
+.error-txt {
+    font-weight: 900;
+    color: #dc2626;
+}
+
 .bg-orange {
-    background-color: rgb( 222, 130, 0 );
+    background-color: rgb( 35, 184, 186 );
 }
 
 .r-b-grad {

@@ -9,7 +9,7 @@
 }
 
 .navDiv {
-    border-bottom: 0.1rem solid orange;
+    border-bottom: 0.1rem solid rgb( 35, 184, 186 );
 }
 
 .b-btm {
@@ -17,5 +17,5 @@
 }
 
 .navItemActiveText {
-    border-top: 0.05rem solid orange;
+    border-top: 0.05rem solid rgb( 35, 184, 186 );
 }

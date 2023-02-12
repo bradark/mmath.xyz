@@ -10,12 +10,17 @@ var fighterData = require('../data/fighters.json');
 const API = "localhost";
 
 function StatsCard(props){
+
     const [fighter, setFighter] = useState("");
+    const [fighterRecord, setFighterRecord] = useState("");
     const [fighterHeight, setHeight] = useState("");
     const [fighterWeight, setWeight] = useState("");
     const [fighterReach, setReach] = useState("");
     const [fighterStance, setStance] = useState("");
     const [fighterDOB, setDOB] = useState("");
+    const [fighterSLPM, setSLPM] = useState("");
+    const [fighterSTRA, setSTRA] = useState("");
+    const [fighterSAPM, setSAPM] = useState("");
 
     async function searchFighterData(str){
         console.log(str)
@@ -48,6 +53,11 @@ function StatsCard(props){
               setWeight(`Weight: ${resObject.weight}`);
               setReach(`Reach: ${resObject.reach}`);
               setStance(`Stance: ${resObject.stance}`);
+              setFighterRecord(`Record: ${resObject.record}`)
+              setDOB(`DOB: ${resObject.dob}`);
+              setSAPM(`SAPM: ${resObject.sapm}`);
+              setSTRA(`STRA: ${resObject.stracc}`);
+              setSLPM(`SLPM: ${resObject.slpm}`);
             })
             .catch((err) => {
               //console.log(err);
@@ -60,16 +70,30 @@ function StatsCard(props){
                 <Row>
                     <Col>
                         <h4 className="m-25 solid-txt white-txt">Fighter Stats</h4>
+                        <p className="white-txt">Entered names will auto-fill.</p>
                         <InputGroup className="mb-2 mw-5 m-auto">
                             <InputGroup.Text className="bg-blue">Fighter</InputGroup.Text>
                             <Form.Control className="bg-blue opac-75" onChange={handleFighterChange} aria-label="fighter-one" />
                         </InputGroup>
                         <button onClick={handleGetStats} className="predictBtn m-auto bg-orange">Get Stats</button>
-                        <h4 className="mr-1 bg-green">{fighter}</h4>
-                        <h5 className="mr-1 white-txt">{fighterHeight}</h5>
-                        <h5 className="mr-1 white-txt">{fighterWeight}</h5>
-                        <h5 className="mr-1 white-txt">{fighterReach}</h5>
-                        <h5 className="mr-1 white-txt">{fighterStance}</h5>
+                    </Col>
+                </Row>
+                <Row>
+                    <h4 className="mr-1 bg-green">{fighter}</h4>
+                    <Col>
+                        <p className="white-txt">{fighterHeight}</p>
+                        <p className="white-txt">{fighterWeight}</p>
+                        <p className="white-txt">{fighterSAPM}</p>
+                    </Col>
+                    <Col>
+                        <p className="white-txt">{fighterReach}</p>
+                        <p className="white-txt">{fighterStance}</p>
+                        <p className="white-txt">{fighterSLPM}</p>
+                    </Col>
+                    <Col>
+                        <p className="white-txt">{fighterRecord}</p>
+                        <p className="white-txt">{fighterDOB}</p>
+                        <p className="white-txt">{fighterSTRA}</p>
                     </Col>
                 </Row>
             </Container>
