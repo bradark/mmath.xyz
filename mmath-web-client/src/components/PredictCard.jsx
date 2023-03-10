@@ -67,12 +67,12 @@ function PredictCard(props){
                         <h4 className="m-25 solid-txt white-txt">Predict</h4>
                         <p className="white-txt">Entered names will auto-fill. </p>
                         <InputGroup className="mb-2 mw-5 m-auto">
-                            <InputGroup.Text className="bg-blue">Fighter One</InputGroup.Text>
-                            <Form.Control className="bg-blue opac-75" onChange={handleFOneChange} aria-label="fighter-one" />
+                            <InputGroup.Text className="fighter-input bg-blue">Fighter One</InputGroup.Text>
+                            <Form.Control className="fighter-input bg-blue opac-75" onChange={handleFOneChange} aria-label="fighter-one" />
                         </InputGroup>
                         <InputGroup className="mb-2 mw-5 m-auto">
-                            <InputGroup.Text className="bg-red">Fighter Two</InputGroup.Text>
-                            <Form.Control className="bg-red opac-75" onChange={handleFTwoChange} aria-label="fighter-two" />
+                            <InputGroup.Text className="fighter-input bg-red">Fighter Two</InputGroup.Text>
+                            <Form.Control className="fighter-input bg-red opac-75" onChange={handleFTwoChange} aria-label="fighter-two" />
                         </InputGroup>
                         <button onClick={handlePredict} className="predictBtn m-auto bg-orange">Predict</button>
                         <VersusLine fighterOne={fighterOne} fighterTwo={fighterTwo} vs={vs}/>

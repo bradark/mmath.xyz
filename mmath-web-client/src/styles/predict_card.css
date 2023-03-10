@@ -1,6 +1,5 @@
 .predictCard {
-    border: 0.1rem solid rgb(44, 241, 245);
-    border-radius: 0.25rem;
+    border-radius: 0.5rem;
     background-color: rgb(  46, 42, 42 );
     opacity: 0.85;
     min-height: 450px;
@@ -25,7 +24,7 @@
 }
 
 .predictBtn:hover {
-    background-color: rgb( 32, 156, 158 );
+    background-color: rgb(220, 38, 38);
 }
 
 .mr-1 {
@@ -78,9 +77,13 @@
 }
 
 .bg-orange {
-    background-color: rgb( 35, 184, 186 );
+    background-color: rgb(251,103,113);
 }
 
 .r-b-grad {
     background-image: linear-gradient(to right top, #473eda,  #dc2626);
+}
+
+.fighter-input {
+    border: solid 0.1rem rgb(251,103,113);
 }

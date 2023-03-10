@@ -72,8 +72,8 @@ function StatsCard(props){
                         <h4 className="m-25 solid-txt white-txt">Fighter Stats</h4>
                         <p className="white-txt">Entered names will auto-fill.</p>
                         <InputGroup className="mb-2 mw-5 m-auto">
-                            <InputGroup.Text className="bg-blue">Fighter</InputGroup.Text>
-                            <Form.Control className="bg-blue opac-75" onChange={handleFighterChange} aria-label="fighter-one" />
+                            <InputGroup.Text className="fighter-input bg-blue">Fighter</InputGroup.Text>
+                            <Form.Control className="fighter-input bg-blue opac-75" onChange={handleFighterChange} aria-label="fighter-one" />
                         </InputGroup>
                         <button onClick={handleGetStats} className="predictBtn m-auto bg-orange">Get Stats</button>
                     </Col>

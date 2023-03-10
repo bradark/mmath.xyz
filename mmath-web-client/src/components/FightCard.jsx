@@ -23,7 +23,7 @@ function FightCard(props){
               throw new Error("authentication has been failed!");
             })
             .then((resObject) => {
-                console.log(resObject)
+              console.log(resObject)
               setFights(resObject) 
             })
             .catch((err) => {

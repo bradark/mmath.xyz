@@ -1,9 +1,11 @@
 const axios = require('axios');
 const cheerio = require('cheerio');
+const fs = require('fs');
+const { getHtml } = require('./../scraper/web_scraper');
 
 const scrapeEventLinks = async (url) => {
 	try {
-		const {data} = await axios.get(url)
+		const data = await getHtml(url)
 		const $ = cheerio.load(data);
 		const links = []
 		$('body > section > div > div > div > div.b-statistics__sub-inner > div > table > tbody > tr').each((index, element) => {
@@ -35,7 +37,7 @@ async function buildUpcomingFightList(fights){
 async function getEventFights(url) {
     try {
 		var fights = [];
-		const {data} = await axios.get(url)
+		const data = await getHtml(url)
 		const $ = cheerio.load(data);
 		$('body > section > div > div > table > tbody > tr').each((index, element) => {
 			$(element).find('a').each((index, element) => {

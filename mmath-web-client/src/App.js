@@ -5,7 +5,7 @@ import {BrowserRouter as Router,
 import Home from "./pages/Home";
 import Predict from "./pages/Predict";
 import Stats from "./pages/Stats";
-//import NotFoundPage from "./pages/NotFoundPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 function App() {
   return (
@@ -13,6 +13,7 @@ function App() {
       <Router>
         <Routes>
           <Route path="/" element={<Home />}></Route>
+          <Route path="*" element={<NotFoundPage />}></Route>
           <Route path="/home" element={<Home />}></Route>
           <Route path="/predict" element={<Predict />}></Route>
           <Route path="/stats" element={<Stats />}></Route>

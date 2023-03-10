@@ -10,7 +10,8 @@ function Navbars(props){
       <div className="navDiv">
         <Navbar className="navBar navBarColor navbar-light b-btm" expand="lg">
         <Container>
-          <Navbar.Brand className="navTitleText white-txt" href="#">
+        <img className="nav-icon" src="/icons8-boxing-64.png"></img>          
+        <Navbar.Brand className="navTitleText white-txt" href="#">
             MMA Math.ai
           </Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
@@ -32,6 +33,7 @@ function Navbars(props){
       <div className="navDiv">
         <Navbar className="navBar navBarColor navbar-light b-btm" expand="lg">
         <Container>
+        <img className="nav-icon" src="/icons8-boxing-64.png"></img> 
           <Navbar.Brand className="navTitleText white-txt" href="#">
             MMA Math.ai
           </Navbar.Brand>
@@ -54,6 +56,7 @@ function Navbars(props){
       <div className="navDiv">
         <Navbar className="navBar navBarColor navbar-light b-btm" expand="lg">
         <Container>
+        <img className="nav-icon" src="/icons8-boxing-64.png"></img> 
           <Navbar.Brand className="navTitleText white-txt" href="#">
             MMA Math.ai
           </Navbar.Brand>
