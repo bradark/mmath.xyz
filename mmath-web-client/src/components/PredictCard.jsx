@@ -14,9 +14,26 @@ function PredictCard(props){
     const [fighterOne, setFighterOne] = useState("");
     const [fighterTwo, setFighterTwo] = useState("");
     const [prediction, setPrediction] = useState("");
+    const [confidence, setConfidence] = useState("")
     const [vs, toggleVs] = useState("");
 
     async function searchFighterData(str){
+        /*
+        fetch(`http://127.0.0.1:5000/get_fighter/${str}`, {
+            method: "GET",
+          })
+            .then((response) => {
+              if (response.status === 200) return response.json();
+              throw new Error("req failed!");
+            })
+            .then((resObject) => {
+              console.log(resObject);
+              setPrediction(`${resObject.pred} By ${resObject.meth}`);  
+            })
+            .catch((err) => {
+              //console.log(err);
+            });
+            */
         console.log(str)
         let result = "";
         for(let i = 0; i < fighterData.length; i++){
@@ -27,7 +44,7 @@ function PredictCard(props){
         }
         if(result == ""){
             result = "CANNOT FIND"
-        }
+    }
         return result;
     }
 
@@ -43,6 +60,22 @@ function PredictCard(props){
     }
 
     async function handlePredict(event){
+        fetch(`http://127.0.0.1:5000/predict_winner/${fighterOne}/${fighterTwo}`, {
+            method: "GET",
+          })
+            .then((response) => {
+              if (response.status === 200) return response.json();
+              throw new Error("req failed!");
+            })
+            .then((resObject) => {
+              console.log(resObject);
+              setPrediction(`${resObject.winner}`);  
+              setConfidence(`Confidence: %${resObject.confidence}`);
+            })
+            .catch((err) => {
+              //console.log(err);
+            });
+        /*
         fetch(`http://${API}:3007/predict/predict-fight/${fighterOne}/${fighterTwo}`, {
             method: "GET",
           })
@@ -57,7 +90,8 @@ function PredictCard(props){
             .catch((err) => {
               //console.log(err);
             });
-    }
+  */  
+        }
 
     return(
         <div>
@@ -77,6 +111,7 @@ function PredictCard(props){
                         <button onClick={handlePredict} className="predictBtn m-auto bg-orange">Predict</button>
                         <VersusLine fighterOne={fighterOne} fighterTwo={fighterTwo} vs={vs}/>
                         <h4 className="mr-1 bg-green">{prediction}</h4>
+                        <h4 className="mr-1 bg-green">{confidence}</h4>
                     </Col>
                 </Row>
             </Container>
