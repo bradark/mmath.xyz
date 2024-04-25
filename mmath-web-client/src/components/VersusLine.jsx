@@ -10,61 +10,61 @@ function VersusLine(props){
     if(props.fighterOne == "CANNOT FIND"){
         return(
             <div>
-                <Row>
-                    <Col>
-                    </Col>
-                    <Col>
+                <Col>
+                    <Row>
+                    </Row>
+                    <Row>
                         <h5 className="mr-1 error-txt">{props.fighterOne}</h5>
-                    </Col>
-                    <Col>
+                    </Row>
+                    <Row>
                         <h5 className="mr-1 white-txt">{props.vs}</h5>
-                    </Col>
-                    <Col>
+                    </Row>
+                    <Row>
                         <h5 className="mr-1 white-txt">{props.fighterTwo}</h5>
-                    </Col>
-                    <Col>
-                    </Col>
-                </Row>
+                    </Row>
+                    <Row>
+                    </Row>
+                </Col>
             </div>   
         );
     }else if(props.fighterTwo == "CANNOT FIND"){
         return(
             <div>
-                <Row>
-                    <Col>
-                    </Col>
-                    <Col>
+                <Col>
+                    <Row>
+                    </Row>
+                    <Row>
                         <h5 className="mr-1 white-txt">{props.fighterOne}</h5>
-                    </Col>
-                    <Col>
+                    </Row>
+                    <Row>
                         <h5 className="mr-1 white-txt">{props.vs}</h5>
-                    </Col>
-                    <Col>
+                    </Row>
+                    <Row>
                         <h5 className="mr-1 error-txt">{props.fighterTwo}</h5>
-                    </Col>
-                    <Col>
-                    </Col>
-                </Row>
+                    </Row>
+                    <Row>
+                    </Row>
+                </Col>
             </div>   
         );
     }else{
         return(
             <div>
-                <Row>
-                    <Col>
-                    </Col>
-                    <Col>
+                <Col>
+                    <Row>
+                    </Row>
+                    <Row>
                         <h5 className="mr-1 white-txt">{props.fighterOne}</h5>
-                    </Col>
-                    <Col>
+                    </Row>
+                    <Row>
                         <h5 className="mr-1 white-txt">{props.vs}</h5>
-                    </Col>
-                    <Col>
+                    </Row>
+                    <Row>
                         <h5 className="mr-1 white-txt">{props.fighterTwo}</h5>
-                    </Col>
-                    <Col>
-                    </Col>
-                </Row>
+                    </Row>
+                    <Row>
+                    </Row>
+                </Col>
             </div>   
         );
     }

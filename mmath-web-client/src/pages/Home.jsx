@@ -21,10 +21,11 @@ function Home(){
                         <StatsCard />
                     </Col>
                 </Row>
-                <FightCard />
+                {/*<FightCard />*/}
             </Container>
         </div>
     );
+    
 }
 
 export default Home;

@@ -7,7 +7,7 @@ import InputGroup from 'react-bootstrap/InputGroup';
 
 var fighterData = require('../data/fighters.json'); 
 
-const API = "localhost";
+const API = "127.0.0.1:5000";
 
 function StatsCard(props){
 
@@ -40,7 +40,7 @@ function StatsCard(props){
     }
 
     async function handleGetStats(event){
-        fetch(`http://${API}:3007/fighters/get-fighter/${fighter}`, {
+        fetch(`http://${API}/get_fighter/${fighter}`, {
             method: "GET",
           })
             .then((response) => {

@@ -76,7 +76,6 @@ def predict_winner(fighter1, fighter2):
     if isinstance(fighter2_info['record'], int) == False: fighter2_info['record'] = 0
     else: fighter2_info['record'] = fighter2_info['record']
 
-    
     fighter_one_json_data = {'name': fighter1_info['fighter'], 'fighter1_weight': fighter1_info['weight'], 'fighter1_height': fighter1_info['height'], 'fighter1_reach': fighter1_info['reach'], 'fighter1_slpm': fighter1_info['slpm'], 'fighter1_stracc': fighter1_info['stracc'], 'fighter1_sapm': fighter1_info['sapm'], 'fighter1_strdef': fighter1_info['strdef'], 'fighter1_tdavg': fighter1_info['tdavg'], 'fighter1_tdacc': fighter1_info['tdacc'], 'fighter1_tddef': fighter1_info['tddef'], 'fighter1_subavg': fighter1_info['subavg'], 'fighter1_record': fighter1_info['record']}
     fighter_two_json_data = {'name': fighter2_info['fighter'], 'fighter2_weight': fighter2_info['weight'], 'fighter2_height': fighter2_info['height'], 'fighter2_reach': fighter2_info['reach'], 'fighter2_slpm': fighter2_info['slpm'], 'fighter2_stracc': fighter2_info['stracc'], 'fighter2_sapm': fighter2_info['sapm'], 'fighter2_strdef': fighter2_info['strdef'], 'fighter2_tdavg': fighter2_info['tdavg'], 'fighter2_tdacc': fighter2_info['tdacc'], 'fighter2_tddef': fighter2_info['tddef'], 'fighter2_subavg': fighter2_info['subavg'], 'fighter2_record': fighter2_info['record']}
     #data_util.predict_winner(fighter_one_json_data, fighter_two_json_data)
