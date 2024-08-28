@@ -1,5 +1,9 @@
 import {Box, Card, CardContent} from '@mui/material';
 import React, { useState, useEffect } from 'react';
+import SportsMmaOutlinedIcon from '@mui/icons-material/SportsMmaOutlined';
+import EventOutlinedIcon from '@mui/icons-material/EventOutlined';
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+
 function NextFightCard() {
 
     const [upcomingFights, setUpcomingFights] = useState([]);
@@ -14,14 +18,22 @@ function NextFightCard() {
     return(
         <div>
         <Card sx={{ minWidth: 275, borderTop: '4px solid rgb(189, 38, 40)', marginBottom: '50px' }}>
-            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
-                <h2>Upcoming Fights</h2>
+            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', padding: '25px' }}>
                 {upcomingFights.map((fight, index) => (
                     <Card key={index} sx={{ margin: '10px', width: '90%'}}>
                         <CardContent>
-                            <h4>{fight.fight_title}</h4>
-                            <p>{fight.fight_date}</p>
-                            <p>{fight.fight_location}</p>
+                            <Box sx={{ display: 'flex', flexDirection: 'row'}}>
+                                <SportsMmaOutlinedIcon sx={{marginTop:'1rem'}} />
+                                <h4 style={{marginLeft:'0.2rem'}}>{fight.fight_title}</h4>
+                            </Box>
+                            <Box sx={{ display: 'flex', flexDirection: 'row'}}>
+                                <EventOutlinedIcon sx={{marginTop:'0.7rem'}} />
+                                <p style={{marginLeft:'0.2rem'}}>{fight.fight_date}</p>
+                            </Box>
+                            <Box sx={{ display: 'flex', flexDirection: 'row'}}>
+                                <LocationOnOutlinedIcon sx={{marginTop:'0.7rem'}} />
+                                <p style={{marginLeft:'0.2rem'}}>{fight.fight_location}</p>
+                            </Box>
                         </CardContent>
                     </Card>
                 ))}
