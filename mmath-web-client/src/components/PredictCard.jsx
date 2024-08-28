@@ -58,10 +58,6 @@ function PredictCard(props){
 
     const handleFighterOneInputChange = async (event) => {
       let fighterOneSearchResult = searchFighterData(event.target.value);
-      //if (searchResult === "CANNOT FIND"){return;}
-      //let dropdownDataCopy = dropdownItems;
-      //dropdownDataCopy.push(searchResult);
-      //setDropdownItems(dropdownDataCopy);
       setFighterOneDropdownItems(fighterOneSearchResult);
       setFighterOneInputValue(fighterOneSearchResult);
       fighterOneDropdownItems.push(fighterOneSearchResult);
@@ -70,10 +66,6 @@ function PredictCard(props){
 
     const handleFighterTwoInputChange = async (event) => {
       let fighterTwoSearchResult = searchFighterData(event.target.value);
-      //if (searchResult === "CANNOT FIND"){return;}
-      //let dropdownDataCopy = dropdownItems;
-      //dropdownDataCopy.push(searchResult);
-      //setDropdownItems(dropdownDataCopy);
       setFighterTwoDropdownItems(fighterTwoSearchResult);
       setFighterTwoInputValue(fighterTwoSearchResult);
       fighterTwoDropdownItems.push(fighterTwoSearchResult);
