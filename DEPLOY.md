@@ -30,6 +30,9 @@ No variables are required. Railway injects `PORT`; gunicorn binds to it.
 
    (That reference resolves to the API's public domain; or paste the URL from step 1.3 — no trailing slash.)
    This is baked into the JavaScript bundle at build time, so changing it requires a redeploy.
+   A production build never falls back to localhost: if the variable is missing, API calls have no base URL and the browser console logs `REACT_APP_API_URL was not set…`. A value without `https://` is accepted and normalized.
+
+   To run the UI locally against the deployed API, put the same URL in `web-client-new/web-client/.env.development.local` (git-ignored) as `REACT_APP_API_URL=https://…`, or `export REACT_APP_API_URL=…` before `docker compose up --build`.
 4. **Settings → Networking → Generate Domain.** That's the site.
 
 ## Local test of the containers

@@ -13,7 +13,8 @@ services:
       context: ./web-client-new/web-client
       args:
         # Baked into the React bundle; the browser calls this URL directly.
-        REACT_APP_API_URL: http://localhost:5000
+        # Defaults to the local api container; export REACT_APP_API_URL to point at Railway instead.
+        REACT_APP_API_URL: ${REACT_APP_API_URL:-http://localhost:5000}
     ports:
       - "3000:80"
     depends_on:
