@@ -1,4 +1,5 @@
-from flask import Flask 
+import os
+from flask import Flask
 from flask_cors import CORS
 import requests
 from bs4 import BeautifulSoup
@@ -109,4 +110,4 @@ def get_next_fight():
     return {'upcoming_fights': upcoming_fights}
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=os.environ.get('FLASK_DEBUG') == '1')

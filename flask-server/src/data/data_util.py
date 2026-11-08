@@ -8,27 +8,33 @@ import numpy as np
 import pandas as pd
 import pickle
 import json
+import os
+from pathlib import Path
+
+# All data files live next to this module; the model path can be overridden with MODEL_PATH.
+DATA_DIR = Path(__file__).resolve().parent
+MODEL_PATH = Path(os.environ.get('MODEL_PATH', DATA_DIR / 'model.pkl'))
 
 label_encoder = LabelEncoder()
 
 class DataUtility:
     def __init__(self):
-        with open('C:/Users/Bradley/Documents/GitHub/mmath.xyz/flask-server/src/data/conformed_fights.json', 'r') as f:
+        with open(DATA_DIR / 'conformed_fights.json', 'r') as f:
             data = json.load(f)
         self.data = pd.DataFrame(data)
-        with open('C:/Users/Bradley/Documents/GitHub/mmath.xyz/flask-server/src/data/conformed_fighters.json', 'r') as f:
+        with open(DATA_DIR / 'conformed_fighters.json', 'r') as f:
             data = json.load(f)
         self.fighter_data = data
         #data
         self.scaler = StandardScaler()
         self.fit_scaler()
-        with open('model.pkl', 'rb') as f:
+        with open(MODEL_PATH, 'rb') as f:
             self.model = pickle.load(f)
         #self.model = self.train_model()
 
 
     def get_fighter_info(self, fighter_name):
-        with open('C:/Users/Bradley/Documents/GitHub/mmath.xyz/flask-server/src/data/conformed_fighters.json', 'r') as f:
+        with open(DATA_DIR / 'conformed_fighters.json', 'r') as f:
             self.fighter_data = json.load(f)
         for fighter in self.fighter_data:
             if fighter['fighter'] == fighter_name:
@@ -68,7 +74,7 @@ class DataUtility:
 
         model = grid_search.best_estimator_
 
-        with open('model.pkl', 'wb') as f:
+        with open(MODEL_PATH, 'wb') as f:
             pickle.dump(model, f)
 
         predictions = model.predict(X_test)

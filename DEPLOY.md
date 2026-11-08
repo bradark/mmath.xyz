@@ -1,0 +1,48 @@
+# Deploying MMA Math to Railway
+
+The app is two containers, deployed as two Railway services in one project:
+
+| Service | Root directory               | What it is                                  |
+| ------- | ---------------------------- | ------------------------------------------- |
+| `api`   | `flask-server`               | Flask + scikit-learn model, served by gunicorn |
+| `web`   | `web-client-new/web-client`  | React build served by nginx                  |
+
+Each directory has its own `Dockerfile` and `railway.json`, so Railway builds them with Docker automatically.
+
+## 1. Deploy the API
+
+1. In Railway, **New Project → Deploy from GitHub repo** and pick this repo.
+2. Open the new service → **Settings → Root Directory** → `flask-server`. Rename the service to `api`.
+3. **Settings → Networking → Generate Domain.** Note the URL (e.g. `https://api-production-xxxx.up.railway.app`).
+4. Wait for the deploy; the health check hits `/poke` and should return `{"msg": "Poke!"}`.
+
+No variables are required. Railway injects `PORT`; gunicorn binds to it.
+
+## 2. Deploy the web client
+
+1. In the same project, **New → GitHub Repo** (same repo again).
+2. **Settings → Root Directory** → `web-client-new/web-client`. Rename the service to `web`.
+3. **Variables** → add:
+
+   ```
+   REACT_APP_API_URL = https://${{api.RAILWAY_PUBLIC_DOMAIN}}
+   ```
+
+   (That reference resolves to the API's public domain; or paste the URL from step 1.3 — no trailing slash.)
+   This is baked into the JavaScript bundle at build time, so changing it requires a redeploy.
+4. **Settings → Networking → Generate Domain.** That's the site.
+
+## Local test of the containers
+
+```
+docker compose up --build
+```
+
+Web: http://localhost:3000 · API: http://localhost:5000/poke
+
+## Notes
+
+- `model.pkl` lives at `flask-server/src/data/model.pkl` and is loaded relative to the code, so the API runs from any working directory. Override with the `MODEL_PATH` env var if needed.
+- `requirements.txt` pins scikit-learn/numpy/pandas to the versions the model was pickled with. Upgrading them may break unpickling.
+- CORS on the API is wide open (`flask_cors.CORS(app)`), so the web service can be on any domain.
+- Running the API without Docker: `cd flask-server/src && python server.py` (uses `PORT`, default 5000).

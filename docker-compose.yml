@@ -1,0 +1,20 @@
+# Local test of the production containers:  docker compose up --build
+#   web -> http://localhost:3000   api -> http://localhost:5000
+services:
+  api:
+    build: ./flask-server
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: "5000"
+
+  web:
+    build:
+      context: ./web-client-new/web-client
+      args:
+        # Baked into the React bundle; the browser calls this URL directly.
+        REACT_APP_API_URL: http://localhost:5000
+    ports:
+      - "3000:80"
+    depends_on:
+      - api

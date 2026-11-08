@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+scraper_script/
+# Raw scrape output; the server only reads the conformed_*.json files.
+src/data/fights.json
+src/data/fighters.json
+src/data/conform_data.py
+src/data/conform_fighter_data.py
+Dockerfile
+.dockerignore
+railway.json
