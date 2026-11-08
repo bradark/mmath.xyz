@@ -40,6 +40,14 @@ docker compose up --build
 
 Web: http://localhost:3000 · API: http://localhost:5000/poke
 
+## Troubleshooting
+
+**`Error: Cannot find module '/app/index.js'` (Node.js vXX)** — the service is building from the repo root, not from a service directory. Railway's auto-detection finds the legacy `package.json` at the repo root (which has no start script) and runs `node index.js`. Neither container uses Node at runtime, so this log line means the Dockerfile was never used.
+
+Fix: open the service → **Settings → Source → Root Directory** and set it to `flask-server` (API) or `web-client-new/web-client` (web), then redeploy. The build log should start with `[internal] load build definition from Dockerfile`, and the web runtime log should show nginx, the API log gunicorn.
+
+Note: `RAILWAY_DOCKERFILE_PATH` is *not* a substitute for Root Directory here — the Dockerfiles `COPY` paths relative to their own directory, so the build context must be the service directory.
+
 ## Notes
 
 - `model.pkl` lives at `flask-server/src/data/model.pkl` and is loaded relative to the code, so the API runs from any working directory. Override with the `MODEL_PATH` env var if needed.

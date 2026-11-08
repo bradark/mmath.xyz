@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Box, Button, Paper, Skeleton, Typography } from '@mui/material';
-import { alpha } from '@mui/material/styles';
 import PlaceRoundedIcon from '@mui/icons-material/PlaceRounded';
 import RefreshRoundedIcon from '@mui/icons-material/RefreshRounded';
 import EventBusyRoundedIcon from '@mui/icons-material/EventBusyRounded';
-import { colors } from './theme';
+import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded';
+import { alpha, colors } from './theme';
 import { EVENTS_API } from './config';
 
 function parseDate(str) {
@@ -20,7 +20,7 @@ function parseDate(str) {
 
 const cardSx = {
   p: 2.5,
-  borderRadius: 3,
+  borderRadius: '10px',
   border: `1px solid ${colors.border}`,
   bgcolor: alpha(colors.surface, 0.7),
 };
@@ -48,9 +48,9 @@ function EventCard({ fight, featured }) {
           flexShrink: 0,
           width: 60,
           py: 1,
-          borderRadius: 2,
+          borderRadius: '8px',
           textAlign: 'center',
-          bgcolor: featured ? alpha(colors.red, 0.15) : 'rgba(255,255,255,0.04)',
+          bgcolor: featured ? alpha(colors.red, 0.15) : colors.fill2,
           border: `1px solid ${featured ? alpha(colors.red, 0.3) : colors.border}`,
         }}
       >
@@ -105,9 +105,14 @@ function NextFightCard() {
           <Typography variant="overline" sx={{ color: colors.red }}>
             Schedule
           </Typography>
-          <Typography variant="h4" sx={{ fontSize: { xs: 24, md: 30 } }}>
-            Upcoming events
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
+            <Box sx={{ width: 36, height: 36, borderRadius: '8px', display: 'grid', placeItems: 'center', bgcolor: alpha(colors.red, 0.12), border: `1px solid ${alpha(colors.red, 0.25)}` }}>
+              <CalendarMonthRoundedIcon sx={{ color: colors.red, fontSize: 20 }} />
+            </Box>
+            <Typography variant="h4" sx={{ fontSize: { xs: 24, md: 30 } }}>
+              Upcoming events
+            </Typography>
+          </Box>
         </Box>
         {status === 'ready' && fights.length > 0 && (
           <Typography sx={{ color: colors.textFaint, fontSize: 14 }}>{fights.length} scheduled</Typography>
